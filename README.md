@@ -2,6 +2,8 @@
 
 An independent, Spanish-language network audio dashboard for **HiFi Audio**. Use demo mode to explore the player, source selection, signal path, Bluetooth pairing and device activity, mixing policies, and diagnostics with synthetic data. Demo controls update shared state and simulate playback without producing sound.
 
+![HiFi Dashboard in demo mode, showing playback controls, sources and signal path](docs/images/dashboard.png)
+
 ## Run locally
 
 Requires Python 3.12 or 3.13 and Node.js 24 with npm. From the repository root, install the pinned Python dependencies and the frontend lockfile:
