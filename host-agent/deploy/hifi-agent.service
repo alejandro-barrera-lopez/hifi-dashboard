@@ -1,0 +1,35 @@
+[Unit]
+Description=HiFi Bluetooth local control agent
+After=dbus.service bluetooth.service bluealsa.service
+
+[Service]
+Type=simple
+User=hifi-bt
+Group=hifi-agent-access
+SupplementaryGroups=audio
+WorkingDirectory=/opt/hifi-agent
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=-/etc/hifi-agent.env
+ExecStart=/opt/hifi-agent/.venv/bin/python -m bluetooth_agent
+Restart=on-failure
+RestartSec=3s
+TimeoutStopSec=15s
+StateDirectory=hifi-agent
+StateDirectoryMode=0700
+UMask=0117
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/mnt/bindmounts/hifi-agent
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target
